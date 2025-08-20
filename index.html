@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klub milovníků sýrů</title>
+    <meta name="description" content="Chceš zjistit, kde máme chaloupku? Vyřeš sýrové hádanky!">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#21808d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Klub milovníků sýrů">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIktsIXViIG1pbG92bsOta8WvIHPDvXLFryIsCiAgInNob3J0X25hbWUiOiAiS2x1YiBzeXJ1IiwKICAiZGVzY3JpcHRpb24iOiAiQ2hjZcWhIHpqaXN0aXQsIGtkZSBtw6FtZSBjaGFsb3Vwa3U/IiwKICAic3RhcnRfdXJsIjogIi4vIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjZmNmY2Y5IiwKICAidGhlbWVfY29sb3IiOiAiIzIxODA4ZCIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0Nzdmcgd2lkdGg9JzE5MicgaGVpZ2h0PScxOTInIHZpZXdCb3g9JzAgMCAxOTIgMTkyJyBmaWxsPSdub25lJyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnJTNFJTNDcmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgcng9JzI0JyBmaWxsPSclMjMyMTgwOGQnLyUzRSUzQ3RleHQgeD0nOTYnIHk9JzEwNCcgZmlsbD0nd2hpdGUnIGZvbnQtZmFtaWx5PSdBcmlhbCcgZm9udC1zaXplPSc0OCcgZm9udC13ZWlnaHQ9J2JvbGQnIHRleHQtYW5jaG9yPSdtaWRkbGUnJTNFJUQ4JUE5JTNDJTJGdGV4dCUzRSUzQyUyRnN2ZyUzRSIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIKICAgIH0KICBdCn0=">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Startovní obrazovka -->
+    <div id="startScreen" class="screen active">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">🧀 Klub milovníků sýrů</h1>
+                <p class="hero-subtitle">Chceš zjistit, kde máme chaloupku?</p>
+                <p class="hero-description">Vyřeš sýrové hádanky a odhal naše tajné místo!</p>
+                <button class="btn btn--primary btn--lg" id="startGameBtn">
+                    🚀 Začít hru
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hlavní obrazovka hry -->
+    <div id="gameScreen" class="screen">
+        <header class="game-header">
+            <div class="game-title">
+                <h2>🧀 Klub milovníků sýrů</h2>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+                <span class="progress-text" id="progressText">0 / 5 dokončeno</span>
+            </div>
+        </header>
+
+        <!-- Přehled levelů -->
+        <div class="levels-grid" id="levelsGrid">
+            <!-- Levely budou vygenerovány JavaScriptem -->
+        </div>
+
+        <div class="game-actions">
+            <button class="btn btn--secondary" id="resetGameBtn">🔄 Resetovat hru</button>
+        </div>
+    </div>
+
+    <!-- Modal pro řešení hádanek -->
+    <div id="puzzleModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="puzzleTitle">Level 1</h3>
+                <button class="btn-close" id="closePuzzleModal">×</button>
+            </div>
+            <div class="modal-body">
+                <p id="puzzleQuestion" class="puzzle-question"></p>
+                
+                <div class="answer-options" id="answerOptions">
+                    <!-- Možnosti odpovědí budou vygenerovány JavaScriptem -->
+                </div>
+                
+                <div class="puzzle-actions">
+                    <button class="btn btn--primary" id="checkAnswerBtn">✅ Zkontrolovat</button>
+                </div>
+                
+                <div id="feedbackContainer" class="feedback-container hidden">
+                    <p id="feedbackText" class="feedback-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pro finální odhalení -->
+    <div id="finalModal" class="modal hidden">
+        <div class="modal-content success-modal">
+            <div class="modal-header">
+                <h3>🎉 Gratulujeme!</h3>
+            </div>
+            <div class="modal-body">
+                <div class="success-animation">🏆</div>
+                <p class="success-message">Vyřešili jste všechny sýrové hádanky!</p>
+                <div class="final-reveal">
+                    <p><strong>Naše chaloupka je na:</strong></p>
+                    <p class="final-url">
+                        <a href="https://www.hanapetr.cz" target="_blank" rel="noopener noreferrer">
+                            www.hanapetr.cz
+                        </a>
+                    </p>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn--primary" id="closeFinalModal">🔄 Hrát znovu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
